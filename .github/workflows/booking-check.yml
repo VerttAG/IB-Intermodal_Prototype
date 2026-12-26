@@ -4,6 +4,11 @@ on:
   # Sent by Vercel after each successful deployment: https://vercel.com/docs/git/vercel-for-github
   repository_dispatch:
     types: [vercel.deployment.success]
+  # Called by booking-check-schedule.yml.
+  workflow_call:
+    secrets:
+      DEMO_PASSWORD:
+        required: true
   workflow_dispatch:
 
 permissions: {}
@@ -11,7 +16,7 @@ permissions: {}
 jobs:
   booking:
     # Only production (main): previews are not tested.
-    if: github.event_name == 'workflow_dispatch' || github.event.client_payload.environment == 'production'
+    if: github.event_name != 'repository_dispatch' || github.event.client_payload.environment == 'production'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency: booking-check

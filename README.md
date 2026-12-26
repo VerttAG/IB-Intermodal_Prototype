@@ -65,7 +65,7 @@ Run the automatic tests (no internet needed):
 .venv\Scripts\python.exe -m pytest
 ```
 
-After each production deployment, `.github/workflows/booking-check.yml` books and cancels a demo journey on ib.vertt.ch in a real browser (`qa-playwright/`). It needs the GitHub repository secret `DEMO_PASSWORD`, the same value as in Vercel. Each run leaves one cancelled booking in the store. If it fails, it opens a GitHub issue.
+After each production deployment, `.github/workflows/booking-check.yml` books and cancels a demo journey on ib.vertt.ch in a real browser (`qa-playwright/`). `booking-check-schedule.yml` runs the same check on the 1st, 15th and 29th of each month, so that the free Upstash database stays in use. It needs the GitHub repository secret `DEMO_PASSWORD`, the same value as in Vercel. Each run leaves one cancelled booking in the store. If it fails, it opens a GitHub issue.
 
 Try the Vertt API, the OJP client and the trip engine with real data:
 

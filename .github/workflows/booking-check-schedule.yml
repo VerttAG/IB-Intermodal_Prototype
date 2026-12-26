@@ -1,0 +1,20 @@
+name: Booking check (scheduled)
+
+# Keeps the free Upstash database in use: Upstash deletes it when nobody uses it for a while.
+# Separate from booking-check.yml because GitHub turns off scheduled workflows in public repositories
+# after 60 days without repository activity; the check after each deployment must stay on.
+on:
+  schedule:
+    - cron: '17 5 1,15,29 * *' # every second week, never more than 14 days apart
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/booking-check.yml
+    secrets:
+      DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
