@@ -28,3 +28,8 @@ Thumbs.db
 
 # --- Vercel build output (made from app/ and mockup/ by vercel.json) ---
 public/
+
+# --- Playwright ---
+node_modules/
+qa-playwright/test-results/
+qa-playwright/playwright-report/

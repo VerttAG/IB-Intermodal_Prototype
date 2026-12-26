@@ -1,0 +1,11 @@
+{
+  "name": "ib-intermodal-qa-playwright",
+  "private": true,
+  "description": "Playwright check of the booking process on ib.vertt.ch",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
